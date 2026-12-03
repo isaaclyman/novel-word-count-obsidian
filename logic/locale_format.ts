@@ -1,4 +1,7 @@
-const locales = [...navigator.languages, "en-US"];
+const disallowedLocales = ["c"];
+const locales = [...navigator.languages, "en-US"].filter(
+	(it) => !disallowedLocales.contains(it),
+);
 
 export const NumberFormatDefault = new Intl.NumberFormat(locales);
 export const NumberFormatDecimal = new Intl.NumberFormat(locales, {
