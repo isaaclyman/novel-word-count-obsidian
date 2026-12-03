@@ -69,7 +69,7 @@ export function removeNonCountedContent(
 	}
 
 	if (config.excludeComments) {
-		content = content.replace(/(%%.+?%%|<!--.+?-->)/gims, "");
+		content = content.replace(/(%%.*?%%|<!--.*?-->)/gims, "");
 	}
 
 	if (config.excludeNonVisibleLinkPortions) {
