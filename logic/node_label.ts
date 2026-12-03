@@ -211,9 +211,20 @@ export class NodeLabelHelper {
 				const fraction = counts.wordCountTowardGoal / counts.wordGoal;
 				const percent = NumberFormatDefault.format(Math.round(fraction * 100));
 				const defaultSuffix = abbreviateDescriptions
-					? "%"
+					? `%${NumberFormatDefault.format(counts.wordGoal)}`
 					: `% of ${NumberFormatDefault.format(counts.wordGoal)}`;
 				const suffix = config.customSuffix ?? defaultSuffix;
+
+				return `${percent}${suffix}`;
+			}
+			case $CountType.PercentNoGoal: {
+				if (!counts.wordGoal || counts.wordGoal <= 0) {
+					return null;
+				}
+
+				const fraction = counts.wordCountTowardGoal / counts.wordGoal;
+				const percent = NumberFormatDefault.format(Math.round(fraction * 100));
+				const suffix = config.customSuffix ?? "%";
 
 				return `${percent}${suffix}`;
 			}

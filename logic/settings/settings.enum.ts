@@ -28,6 +28,7 @@ export enum $CountType {
 	Linebreak = "linebreak",
 	ReadTime = "readtime",
 	PercentGoal = "percentgoal",
+	PercentNoGoal = "percentnogoal",
 	Note = "note",
 	Character = "character",
 	Link = "link",
@@ -66,4 +67,5 @@ export const UNFORMATTABLE_COUNT_TYPES = [
 	$CountType.Alias,
 	$CountType.FileSize,
 	$CountType.ReadTime,
+	$CountType.PercentGoal
 ];

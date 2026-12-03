@@ -7,7 +7,8 @@ export const COUNT_TYPE_DISPLAY_STRINGS: { [countType: string]: string } = {
 	[$CountType.PageDecimal]: "Page Count (decimal)",
 	[$CountType.Linebreak]: "Line Break Count",
 	[$CountType.ReadTime]: "Reading Time",
-	[$CountType.PercentGoal]: "% of Word Goal",
+	[$CountType.PercentNoGoal]: "% of Word Goal",
+	[$CountType.PercentGoal]: "% of Word Goal / Total Goal",
 	[$CountType.Note]: "Note Count",
 	[$CountType.Character]: "Character Count",
 	[$CountType.Link]: "Link Count",
@@ -29,6 +30,8 @@ export const COUNT_TYPE_DESCRIPTIONS: { [countType: string]: string } = {
 	[$CountType.Linebreak]: "Newlines (¶), including empty lines.",
 	[$CountType.ReadTime]: "Estimated time to read the note.",
 	[$CountType.PercentGoal]:
+		"Set a word goal by adding the 'word-goal' property to a note.",
+	[$CountType.PercentNoGoal]:
 		"Set a word goal by adding the 'word-goal' property to a note.",
 	[$CountType.Note]: "Total notes.",
 	[$CountType.Character]:
@@ -57,7 +60,7 @@ export const COUNT_TYPE_DEFAULT_SHORT_SUFFIXES: {
 	[$CountType.Page]: "p",
 	[$CountType.PageDecimal]: "p",
 	[$CountType.Linebreak]: "¶",
-	[$CountType.PercentGoal]: "%",
+	[$CountType.PercentNoGoal]: "%",
 	[$CountType.Note]: "n",
 	[$CountType.Character]: "ch",
 	[$CountType.Link]: "x",
