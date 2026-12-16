@@ -181,6 +181,8 @@ export default class NovelWordCountPlugin extends Plugin {
 
 		document.documentElement.style.setProperty("--novel-word-count-opacity", `${this.settings.labelOpacity}`);
 		
+		this.setContainerClass(fileExplorerLeaf?.view?.containerEl);
+
 		const drawers = [this.app.workspace.leftSplit as any, this.app.workspace.rightSplit as any];
 		let hasMobileDrawer = false;
 		for (const drawer of drawers) {
@@ -271,7 +273,7 @@ export default class NovelWordCountPlugin extends Plugin {
 	}
 
 	private setContainerClass(container: HTMLElement) {
-		if (!container) {
+		if (!container || typeof container.toggleClass !== 'function') {
 			this.debugHelper.debug('No container was passed to setContainerClass');
 			return;
 		}
